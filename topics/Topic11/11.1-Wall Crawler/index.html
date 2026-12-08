@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Wall Crawler</title>
+
+    <link rel="stylesheet" href="/assets/css/inter.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/image_catalog.css">
+    <script src="/assets/js/image_catalog.js"></script>
+</head>
+<body>
+<div class="wrapper">
+
+
+<div class="title">
+    <h1>
+<a href = "/" style = "text-decoration:none;"><&nbsp;</a>
+    Wall Crawler</h1>
+</div>
+
+<main>
+<p>In my previous life, I managed a software engineering team for a… fairly large computer company… in the Bay Area and was fortunate enough to enjoy an office with an actual door. A luxury for most, for sure.</p>
+
+<p>This office had a peculiar feature in that it shared a small, 8” or so wide, window with its connected neighbor. We’re all software engineers on the same project so this wasn’t a big deal. This window remained benign for the longest of time until one day for a reason lost to me now, I took this selfie and stuck it on the window facing the neighbors.</p>
+
+<p><img alt="This is an old look, but it checks out. I am always that dismissive-looking" class="img_align_center" data-id="__jim_nope" onclick="toggleViewer('jim_nope')" src="/assets/images/topics/Topic11/inline/jim_nope.jpg" /></p>
+
+<p>What ensued is best described as one-upmanship of the highest caliber. This was during a particularly stressful time so any outlet and opportunity for stupidity was welcomed. And if I’m to be honest, my best management trait.</p>
+
+<p>I wish I had more pictures of the back-and-forth… but here’s what I remember:</p>
+<ul>
+  <li>I put the selfie up</li>
+  <li>They drew a mustache, top hat, and monocle on it</li>
+  <li>I returned fire with a picture of a co-worker telling them to “just fix it already”</li>
+  <li>They told put up a note saying all the bugs were effectively my team’s fault</li>
+  <li>They shot twice and put my badge photo in the “This is Fine” dog scene</li>
+  <li>I took their badge photos and put them into the “This is Fine” dog scene</li>
+  <li>They said I had thousands of unscreened bugs (which was most likely true)</li>
+</ul>
+
+<p>There were a lot more, and we never took any down. It was a wonderful distraction. However, we were running out of space and one of us needed to win this war. And it was going to be me.</p>
+
+<p>I hatched what can only be considered a colossal waste of time just to badger a neighbor: instead of printouts and hand-drawn insults, could I get an iPad to crawl up and down the window instead? Said iPad would scroll and show insults as if they were stuck on the window… a view into infinite possibilities… from which there could be no response.</p>
+
+<p>The answer: Yes. Yes I could.</p>
+
+<div class="imglist-container">
+    <div class="imglist-item"><img alt="Most everything involved, minus the iPad and iPad case" data-id="__all_the_stuff" onClick="toggleViewer('all_the_stuff')" src="/assets/images/topics/Topic11/inline/all_the_stuff.jpg"/></div>
+    <div class="imglist-item"><img alt="The breadboard ended up pretty tidy, all things considered. The tape was there to hold the wires from the 12v PSU to make sure they didn&amp;#x27;t come loose." data-id="__breadboard" onClick="toggleViewer('breadboard')" src="/assets/images/topics/Topic11/inline/breadboard.jpg"/></div>
+</div>
+
+<p>It took an esp32, stepper motor, bluetooth module, a very busy breadboard, iPad Mini, custom iOS app, custom communication protocol, a bunch of 3D printed shit, and fishing line, but it worked. The circuit work was my favorite part. Learned more about pulleys and torque as well.</p>
+
+<p>The amount of time that went into getting this organized was excessive. Three months of nights and weekends. I told you, I was committed to winning this battle.</p>
+
+<p>This is the video I took to test things as I set this up on a Sunday morning (to ensure no one was going to be there). The iPad ended up facing the other way… you can see some of the previous attacks, I had already taken down mine. What it doesn’t show is that the iPad would move positions to show different insults. It’d stay put for 1-5 minutes, pick something new to show, move to where that image was at, then wash-rinse-repeat.</p>
+
+<p><img alt="Imaging the things you can do..." class="img_align_center" data-id="__wall_crawler" data-is-video="True" onclick="toggleViewer('wall_crawler')" src="/assets/images/topics/Topic11/inline/wall_crawler.jpg" /></p>
+
+<p>There were two positive results from this:</p>
+<ol>
+  <li>I won. The neighbors had no answer and while they claimed they “had ideas” on how to get me back, they clearly did not. Those guys were fun.</li>
+  <li>As you can hear in the video, the stepper motor is quite loud. Turns out, a block of wood holding down a stepper motor becomes a resonator. Which annoyed the shit out of my office mate. Glorious.</li>
+</ol>
+
+<p>I liked my office mate and was going to fix the problem but it became such “a thing” that fixing it would have diminished its legend. Since the iPad moved sporadically, it spooked people sitting in our office. It’d run during video calls while we were talking. People would see it moving in our background. We’d threaten to move it to other people’s offices… the gift that kept on giving.</p>
+
+<p>This was also the first project that made me seriously consider starting to learn Fusion 360. <a href="https://www.tinkercad.com/users/iKgwlmP4uE2">TinkerCad</a> got it done, but it wasn’t exactly an experience I was looking to repeat. The iPad case wasn’t my design but I needed to modify it to remove a lot of weight.</p>
+
+<p><img alt="The lower pulley that connected to the stepper was tricky since I had to eyeball measurements in some cases." class="img_align_center" data-id="__tinkercad" onclick="toggleViewer('tinkercad')" src="/assets/images/topics/Topic11/inline/tinkercad.jpg" /></p>
+
+<p>Alas, all good things had to come to an end. Eventually my office mate (and I, if I’m to be honest) would just turn it off most days since it did get annoying. It got decommissioned when we moved to new offices a few months later and there was no longer a shared window.</p>
+
+<div class = "viewerContainer" id = "viewerContainer" style="display:none;"> 
+    <div id = "viewerCloseDiv" class = "viewerCloseDiv">
+        <input type = "image" src = "/assets/images/site/close-button.png" width="48px" height="48px" onclick="toggleViewer();">
+    </div>
+    <div id = "viewerStage" class = "viewerStage">
+        <div id = "viewerImageContainer" class = "viewerImageContainer"></div>
+        <div id = "viewerDescriptionContainer" class = "viewerDescriptionContainer"></div>
+    </div>
+    <div id = "viewerPicker" class = "viewerPicker">
+<img id="__jim_nope" onClick="showImage(this)" src="/assets/images/topics/Topic11/inline/jim_nope.jpg"/>
+<img id="__all_the_stuff" onClick="showImage(this)" src="/assets/images/topics/Topic11/inline/all_the_stuff.jpg"/>
+<img id="__breadboard" onClick="showImage(this)" src="/assets/images/topics/Topic11/inline/breadboard.jpg"/>
+<img data-is-video="True" id="__wall_crawler" onClick="showImage(this)" src="/assets/images/topics/Topic11/inline/wall_crawler.jpg"/>
+<img id="__tinkercad" onClick="showImage(this)" src="/assets/images/topics/Topic11/inline/tinkercad.jpg"/>
+    </div>
+</div>
+
+
+</main>
+</div>
+</body>
+</html>

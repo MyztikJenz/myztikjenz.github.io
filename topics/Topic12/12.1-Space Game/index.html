@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Space Game</title>
+
+    <link rel="stylesheet" href="/assets/css/inter.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/image_catalog.css">
+    <script src="/assets/js/image_catalog.js"></script>
+</head>
+<body>
+<div class="wrapper">
+
+
+<div class="title">
+    <h1>
+<a href = "/" style = "text-decoration:none;"><&nbsp;</a>
+    Space Game</h1>
+</div>
+
+<main>
+<p>I like the idea of constraints when it comes to projects. How much can you fit into a small box? Probably more than you think, if you try hard enough.</p>
+
+<p>With that in mind, I happened to buy a couple of <a href="https://www.adafruit.com/product/345">Wii Nunchuck breakout boards</a> from Adafruit and wanted to do something with them. I had also bought a <a href="https://shop.evilmadscientist.com/productsmenu/tinykitlist/180-diavolino">Diavolino</a> from Evil Mad Scientist and with a <a href="https://www.buydisplay.com/i2c-white-0-91-inch-oled-display-module-128x32-arduino-raspberry-pi">small 32x128 display</a> from BuyDisplay.com, I had all I needed… for a AAA game!</p>
+
+<p><img alt="title" class="img_align_center" data-id="__spacegame" data-is-video="True" onclick="toggleViewer('spacegame')" src="/assets/images/topics/Topic12/inline/SpaceGame.jpg" /></p>
+
+<p>Not quite… but it’s a remarkably fun game. And hard, too. Past 15 I had the enemies come from both sides and go faster.</p>
+
+<p><img alt="An earlier version of the game, but the only picture I have of the actual Nunchuck and game at the same time." class="img_align_left" data-id="__nunchuck" onclick="toggleViewer('nunchuck')" src="/assets/images/topics/Topic12/inline/nunchuck.jpg" />
+The music (as much as you can call buzzing from a piezoelectric “music”) was something else I’d never tried: rendering audio for time. I even spent the time to align the notes up in Garage Band to ensure that it sounded nice.</p>
+
+<div style="clear: both;"></div>
+
+<p>The other thing I tried that I probably should have passed on: writing this in C++.
+<img alt="When it comes to tiny microcontrollers, it sure does" class="img_align_right" data-id="__c++_sucks" onclick="toggleViewer('c++_sucks')" src="/assets/images/topics/Topic12/inline/c++_sucks.jpg" /></p>
+
+<p>The ATmega328P has 2K of RAM. For most folks, writing in C for these microprocessors that’s usually enough. For me, I ran up against it all the time.</p>
+
+<p>There’s some standard tips for eeking out more space (like putting strings in Flash instead of program memory). I also used a lot of #define to save on costs (constexpr would have helped, but I suck at C++ so I didn’t know).</p>
+
+<p>U8g2lib and Wire ended up being far more expensive than I had accounted for. I ended up making one global u8g2 instance for the whole game which helped a lot.</p>
+
+<p>But in the end I was happy with how it turned out. For the curious, you can <a href="https://github.com/MyztikJenz/arduino/tree/main/space_game">check out my shitty code here</a>. No, I don’t have a schematic for it, I was still a noob at this stuff when it was made.</p>
+
+<div class = "viewerContainer" id = "viewerContainer" style="display:none;"> 
+    <div id = "viewerCloseDiv" class = "viewerCloseDiv">
+        <input type = "image" src = "/assets/images/site/close-button.png" width="48px" height="48px" onclick="toggleViewer();">
+    </div>
+    <div id = "viewerStage" class = "viewerStage">
+        <div id = "viewerImageContainer" class = "viewerImageContainer"></div>
+        <div id = "viewerDescriptionContainer" class = "viewerDescriptionContainer"></div>
+    </div>
+    <div id = "viewerPicker" class = "viewerPicker">
+<img data-is-video="True" id="__spacegame" onClick="showImage(this)" src="/assets/images/topics/Topic12/inline/SpaceGame.jpg"/>
+<img id="__nunchuck" onClick="showImage(this)" src="/assets/images/topics/Topic12/inline/nunchuck.jpg"/>
+<img id="__c++_sucks" onClick="showImage(this)" src="/assets/images/topics/Topic12/inline/c++_sucks.jpg"/>
+    </div>
+</div>
+
+
+</main>
+</div>
+</body>
+</html>
